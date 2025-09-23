@@ -63,20 +63,33 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// Custom colors for Pulse Robot
-				pulse: {
-					"50": "#fff7ed",
-					"100": "#ffedd5",
-					"200": "#fed7aa",
-					"300": "#fdba74",
-					"400": "#fb923c",
-					"500": "#f97316", // Primary orange
-					"600": "#ea580c",
-					"700": "#c2410c",
-					"800": "#9a3412",
-					"900": "#7c2d12",
-					"950": "#431407",
-				},
+			// Custom colors for Eduable
+			eduable: {
+				"50": "#faf9f7",
+				"100": "#f5f2ee",
+				"200": "#ebe5dc",
+				"300": "#ddd2c4",
+				"400": "#c8b5a0",
+				"500": "#b39080", // Primary terracotta
+				"600": "#9c7b6a",
+				"700": "#826558",
+				"800": "#6b544a",
+				"900": "#57463d",
+				"950": "#2e2620",
+			},
+			dusty: {
+				"50": "#f8f9fa",
+				"100": "#f1f3f4",
+				"200": "#e8ecf0",
+				"300": "#d6dce4",
+				"400": "#b8c5d1",
+				"500": "#9badbd", // Primary dusty blue
+				"600": "#8191a5",
+				"700": "#6b7888",
+				"800": "#59636f",
+				"900": "#4a525c",
+				"950": "#2f3339",
+			},
 				dark: {
 					"900": "#121212", // Almost black
 					"800": "#1e1e1e",
@@ -137,9 +150,9 @@ export default {
 				'float': 'float 6s ease-in-out infinite'
 			},
 			backgroundImage: {
-				'hero-gradient': 'linear-gradient(90deg, hsla(24, 100%, 83%, 1) 0%, hsla(341, 91%, 68%, 1) 100%)',
-				'hero-gradient-2': 'linear-gradient(90deg, hsla(39, 100%, 77%, 1) 0%, hsla(22, 90%, 57%, 1) 100%)',
-				'pulse-gradient': 'linear-gradient(180deg, rgba(249,115,22,0.8) 0%, rgba(249,115,22,0) 100%)',
+				'hero-gradient': 'linear-gradient(90deg, hsla(15, 35%, 75%, 1) 0%, hsla(205, 25%, 70%, 1) 100%)',
+				'hero-gradient-2': 'linear-gradient(90deg, hsla(15, 35%, 65%, 1) 0%, hsla(205, 25%, 60%, 1) 100%)',
+				'eduable-gradient': 'linear-gradient(180deg, rgba(179,144,128,0.8) 0%, rgba(179,144,128,0) 100%)',
 			},
 			fontFamily: {
 				'sans': ['Inter', 'sans-serif'],
