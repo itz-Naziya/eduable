@@ -25,6 +25,11 @@ switchuation/
     └── package.json
 ```
 
+## Preview
+
+![image](frontend\public\image.png)
+![image](frontend\public\image2.png)
+
 ## Features
 
 ### Accessibility Features
