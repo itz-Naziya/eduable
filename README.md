@@ -27,8 +27,8 @@ switchuation/
 
 ## Preview
 
-![image](frontend\public\image.png)
-![image](frontend\public\image2.png)
+![image](/frontend/public/image.png)
+![image](/frontend/public/image2.png)
 
 ## Features
 
