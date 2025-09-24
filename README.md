@@ -1,69 +1,50 @@
-# Welcome to your Lovable project
+# Eduable - AI-Powered Educational Platform
 
-## Project info
+Eduable is an accessibility-focused educational platform that leverages AI to provide personalized learning experiences for students with diverse needs. The platform features advanced text-to-speech, speech-to-text, dyslexia-friendly fonts, and AI-powered study assistance.
 
-**URL**: https://lovable.dev/projects/35d72d2e-6e25-40e5-9b0c-c0d1a7c1b727
+## Project Structure
 
-## How can I edit this code?
+This is a monorepo containing both the backend API and frontend application:
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/35d72d2e-6e25-40e5-9b0c-c0d1a7c1b727) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```
+switchuation/
+├── backend/            # FastAPI backend with AI services
+│   ├── app/            # Application code
+│   │   ├── auth/       # Authentication (JWT + OAuth)
+│   │   ├── models/     # Database models
+│   │   ├── routers/    # API endpoints
+│   │   └── services/   # LLM, RAG, TTS services
+│   └── requirements.txt
+│
+└── frontend/            # React + TypeScript frontend
+    ├── src/
+    │   ├── components/  # UI components
+    │   ├── contexts/    # React contexts (Auth, Theme, Accessibility)
+    │   ├── pages/       # Application pages
+    │   └── lib/         # Utilities and API client
+    └── package.json
 ```
 
-**Edit a file directly in GitHub**
+## Features
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Accessibility Features
 
-**Use GitHub Codespaces**
+- **Text-to-Speech**: Natural voice synthesis for reading content aloud
+- **Speech-to-Text**: Voice input for notes and interactions
+- **Dyslexia-Friendly Fonts**: OpenDyslexic font support
+- **High Contrast Modes**: Multiple theme options for visual accessibility
+- **Keyboard Navigation**: Full keyboard accessibility support
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Educational Features
 
-## What technologies are used for this project?
+- **AI Study Assistant**: Powered by OpenAI GPT models
+- **Smart Notebooks**: Organize and manage study materials
+- **PDF Processing**: Extract and analyze content from PDFs
+- **RAG System**: Context-aware responses using ChromaDB vector storage
+- **Interactive Chat**: Real-time AI assistance for learning
 
-This project is built with .
+### Authentication & Security
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/35d72d2e-6e25-40e5-9b0c-c0d1a7c1b727) and click on Share -> Publish.
-
-## I want to use a custom domain - is that possible?
-
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+- **Google OAuth**: Secure social login
+- **JWT Authentication**: Token-based session management
+- **User Profiles**: Personalized learning experiences

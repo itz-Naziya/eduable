@@ -1,0 +1,386 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+@font-face {
+  font-family: 'Brockmann';
+  src: url('/brockmann-medium-webfont.ttf') format('truetype'),
+       url('/brockmann-medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dyslexic font - only apply to main content areas */
+.dyslexic-font .prose,
+.dyslexic-font [data-content-area="main"],
+.dyslexic-font .chat-interface,
+.dyslexic-font .document-viewer,
+.dyslexic-font .react-pdf__Page__textContent,
+.dyslexic-font .pdf-page-text-only {
+  font-family: 'OpenDyslexic', sans-serif !important;
+}
+
+.dyslexic-font .prose *,
+.dyslexic-font [data-content-area="main"] *,
+.dyslexic-font .chat-interface *,
+.dyslexic-font .document-viewer *,
+.dyslexic-font .react-pdf__Page__textContent *,
+.dyslexic-font .pdf-page-text-only * {
+  font-family: 'OpenDyslexic', sans-serif !important;
+}
+
+/* Dark mode styles */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  @apply bg-gray-900 text-gray-100;
+}
+
+/* Accessibility styles */
+:root {
+  --line-spacing: 1.5;
+  --word-spacing: 1px;
+}
+
+/* Apply line and word spacing only to main content areas */
+.dyslexic-font .chat-interface p,
+.dyslexic-font .chat-interface span,
+.dyslexic-font .chat-interface div,
+.dyslexic-font .chat-interface li,
+.dyslexic-font .document-viewer p,
+.dyslexic-font .document-viewer span,
+.dyslexic-font .document-viewer div,
+.dyslexic-font .document-viewer li,
+.dyslexic-font .prose p,
+.dyslexic-font .prose span,
+.dyslexic-font .prose div,
+.dyslexic-font .prose li,
+.dyslexic-font .react-pdf__Page__textContent {
+  line-height: var(--line-spacing) !important;
+  word-spacing: var(--word-spacing) !important;
+}
+
+
+/* Background overlays for main content areas */
+.overlay-blue .chat-interface,
+.overlay-blue .document-viewer,
+.overlay-blue .prose,
+.overlay-blue .react-pdf__Page__textContent,
+.overlay-blue [class*="bg-white"],
+.overlay-blue [class*="bg-gray-50"] {
+  background-color: #E6F3F7 !important; /* Light blue background */
+}
+
+.overlay-blue.dark .chat-interface,
+.overlay-blue.dark .document-viewer,
+.overlay-blue.dark .prose,
+.overlay-blue.dark .react-pdf__Page__textContent {
+  background-color: #1A2A35 !important; /* Dark blue background for dark mode */
+}
+
+.overlay-yellow .chat-interface,
+.overlay-yellow .document-viewer,
+.overlay-yellow .prose,
+.overlay-yellow .react-pdf__Page__textContent,
+.overlay-yellow [class*="bg-white"],
+.overlay-yellow [class*="bg-gray-50"] {
+  background-color: #FFFEF0 !important; /* Light yellow background */
+}
+
+.overlay-yellow.dark .chat-interface,
+.overlay-yellow.dark .document-viewer,
+.overlay-yellow.dark .prose,
+.overlay-yellow.dark .react-pdf__Page__textContent {
+  background-color: #2A2A1F !important; /* Dark yellow background for dark mode */
+}
+
+.overlay-cream .chat-interface,
+.overlay-cream .document-viewer,
+.overlay-cream .prose,
+.overlay-cream .react-pdf__Page__textContent,
+.overlay-cream [class*="bg-white"],
+.overlay-cream [class*="bg-gray-50"] {
+  background-color: #FFF9E6 !important; /* Cream background */
+}
+
+.overlay-cream.dark .chat-interface,
+.overlay-cream.dark .document-viewer,
+.overlay-cream.dark .prose,
+.overlay-cream.dark .react-pdf__Page__textContent {
+  background-color: #2A2822 !important; /* Dark cream background for dark mode */
+}
+
+/* High contrast mode */
+.high-contrast {
+  filter: contrast(1.25) !important;
+}
+
+.high-contrast * {
+  border-color: currentColor !important;
+}
+
+.high-contrast button {
+  @apply border-2 !important;
+}
+
+.high-contrast input,
+.high-contrast textarea,
+.high-contrast select {
+  @apply border-2 border-black dark:border-white !important;
+}
+
+.high-contrast .text-gray-500,
+.high-contrast .text-gray-600 {
+  @apply text-gray-900 dark:text-gray-100 !important;
+}
+
+/* Focus indicators for keyboard navigation */
+.dyslexic-font *:focus {
+  @apply ring-4 ring-eduable-500 ring-opacity-50 !important;
+  outline: none !important;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 15 35% 55%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 25% 85%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 15% 92%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 205 25% 70%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 15 35% 55%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 15 35% 55%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-white text-black font-sans antialiased;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+}
+
+@layer components {
+  .text-mask-image {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .eduable-chip {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-eduable-100 text-eduable-600 border border-eduable-200;
+  }
+  
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-display font-bold tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-lg md:text-xl text-gray-600 mt-4 max-w-3xl;
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-sm border border-white/20 rounded-2xl shadow-elegant transition-all duration-300 hover:shadow-elegant-hover;
+  }
+
+  .feature-card {
+    @apply p-6 rounded-2xl transition-all duration-500 hover:translate-y-[-5px];
+  }
+  
+  .button-primary {
+    @apply bg-eduable-500 hover:bg-eduable-600 text-white font-medium py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .button-secondary {
+    @apply bg-transparent border border-gray-300 hover:border-eduable-500 text-gray-800 hover:text-eduable-500 font-medium py-3 px-6 rounded-full transition-all duration-300;
+  }
+  
+  .nav-link {
+    @apply relative text-gray-800 dark:text-white hover:text-eduable-600 dark:hover:text-eduable-200 py-2 transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-eduable-500 after:transition-all hover:after:w-full;
+  }
+}
+
+.image-scale-in {
+  animation: scaleIn 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.fadeIn {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+
+.hover-lift {
+  transition: transform 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+}
+
+/* Parallax effect */
+.parallax {
+  transform: translateY(var(--parallax-y, 0));
+  transition: transform 0.1s ease-out;
+}
+
+/* PDF View - Make text layer invisible but selectable */
+.pdf-page-view .react-pdf__Page__textContent {
+  opacity: 0 !important;
+  color: transparent !important;
+}
+
+.pdf-page-view .react-pdf__Page__textContent span {
+  color: transparent !important;
+  opacity: 0 !important;
+}
+
+/* Show selection highlight when text is selected */
+.pdf-page-view .react-pdf__Page__textContent ::selection {
+  background-color: rgba(0, 123, 255, 0.3) !important;
+  color: transparent !important;
+}
+
+.pdf-page-view .react-pdf__Page__textContent span::selection {
+  background-color: rgba(0, 123, 255, 0.3) !important;
+  color: transparent !important;
+}
+
+/* Ensure text layer is positioned correctly over the canvas */
+.pdf-page-view .react-pdf__Page__canvas {
+  z-index: 1;
+}
+
+.pdf-page-view .react-pdf__Page__textContent {
+  z-index: 2;
+}
