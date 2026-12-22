@@ -54,3 +54,11 @@ switchuation/
 - **JWT Authentication**: Token-based session management
 - **User Profiles**: Personalized learning experiences
 https://www.youtube.com/watch?v=P9p73WLaYOY
+
+### Error Monitoring & Observability
+
+- **Sentry Frontend Monitoring**: Integrated `@sentry/react` to capture and track frontend errors.
+- **Sentry Backend Monitoring**: Integrated the Sentry Python SDK with FastAPI to capture backend exceptions.
+- **Performance Tracing**: Configured transaction tracing for monitoring application performance.
+- **Privacy-Conscious Configuration**: Disabled automatic transmission of default personally identifiable information (`send_default_pii=False`).
+- **Environment-Based Configuration**: Sentry DSNs are managed through environment variables and are not committed to the repository.

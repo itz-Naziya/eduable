@@ -1,9 +1,25 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from app.database import init_db
 from app.routers import auth_router, users_router, notebooks_router
 from app.config import settings
+
+import sentry_sdk
+if settings.SENTRY_DSN:
+    sentry_sdk.init(
+        dsn=settings.SENTRY_DSN,
+        traces_sample_rate=1.0,
+        data_collection={
+            "user_info": False,
+            "http_bodies": [],
+            "gen_ai": {
+                "inputs": False,
+                "outputs": False,
+            },
+        },
+    )
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
